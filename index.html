@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hurty 4 · Hurty Labs</title>
+<style>
+:root{--bg:#0a0a0b;--panel:#141416;--line:#26262a;--text:#f2f2f3;--dim:#8b8b93;--me:#f2f2f3;--meText:#0a0a0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+body{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -10%,#1d1d22 0%,var(--bg) 60%)}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+header .name{font-weight:700;font-size:17px;letter-spacing:.2px}
+header .lab{color:var(--dim);font-size:13px}
+.pill{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dim);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:#555}.on .dot{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+select.pick{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font:inherit;font-size:12.5px;outline:none;cursor:pointer}
+.gem{display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#4f8cff,#a46bff);font-size:16px}
+.by{font-size:11.5px;color:var(--dim);margin-bottom:2px}
+.keybtn{background:none;border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:5px 11px;font-size:12px;cursor:pointer}
+.keybtn:hover{color:var(--text);border-color:#444}
+main{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 30px}
+/* the logo: nucleus + spinning ring + orbiting electron */
+.atom{display:block;overflow:visible}
+.atom .ring{transform-origin:50px 50px;animation:spin 9s linear infinite}
+.atom .nuc{fill:#fff}
+.atom ellipse{fill:none;stroke:#fff;stroke-width:2.2;opacity:.9}
+.atom .e{fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.thinking .atom .ring{animation-duration:1.6s}
+.thinking .atom .nuc{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:9vh 10px 20px}
+.hero .atom{width:150px;height:150px;filter:drop-shadow(0 0 28px rgba(255,255,255,.18))}
+.hero h1{font-size:30px;font-weight:650;margin-top:22px;letter-spacing:-.3px}
+.hero p{color:var(--dim);margin-top:8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:12px;font-size:14px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#555;transform:translateY(-1px)}
+.msg{display:flex;gap:12px;margin:18px 0;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.msg.me{justify-content:flex-end}
+.msg.me .b{background:var(--me);color:var(--meText);border-radius:18px 18px 4px 18px;padding:10px 15px;max-width:80%}
+.msg.ai .av{flex:none;width:34px;height:34px}
+.msg.ai .b{padding:6px 2px;max-width:calc(100% - 46px);line-height:1.6}
+.b{white-space:pre-wrap;word-wrap:break-word;font-size:15.5px}
+.err{color:#ff8a80}
+.typing{display:inline-flex;gap:4px;padding-top:10px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:bl 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}@keyframes bl{40%{opacity:.2}}
+footer{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.box{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:8px 8px 8px 16px;transition:border-color .15s}
+.box:focus-within{border-color:#4a4a50}
+textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:inherit;font-size:15.5px;resize:none;max-height:160px;padding:7px 0}
+.send{width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#000;font-size:18px;cursor:pointer;flex:none;transition:.15s}
+.send:disabled{opacity:.3;cursor:default}
+.note{max-width:760px;margin:8px auto 0;text-align:center;color:#5d5d64;font-size:11.5px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal.show{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;width:100%;max-width:400px;text-align:center}
+.card .atom{width:70px;height:70px;margin:0 auto 12px}
+.card h2{font-size:19px}.card p{color:var(--dim);font-size:14px;margin:8px 0 16px}
+.card input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;font:inherit;font-size:14px;outline:none}
+.card input:focus{border-color:#555}
+.card button{margin-top:12px;width:100%;padding:11px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:600;font-size:14px;cursor:pointer}
+</style></head><body>
+<template id="atomT"><svg class="atom" viewBox="0 0 100 100" aria-hidden="true">
+<g class="ring"><g class="tilt" transform="rotate(-28 50 50)">
+<ellipse cx="50" cy="50" rx="44" ry="17"/>
+<circle class="e" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M94,50 A44,17 0 1,1 6,50 A44,17 0 1,1 94,50"/></circle>
+</g></g><circle class="nuc" cx="50" cy="50" r="16"/></svg></template>
+<header><span id="hAtom" style="width:30px;height:30px;display:block"></span>
+<div><div class="name">Hurty 4</div><div class="lab">by Hurty Labs</div></div>
+<select class="pick" id="pick" title="Choose a model" style="margin-left:auto"><option value="hurty4">⚛ Hurty 4</option></select>
+<div class="pill" id="pill" style="margin-left:0"><span class="dot"></span><span id="ptext">checking…</span></div>
+<button class="keybtn" id="keyBtn" title="Change your key">🔑 Key</button></header>
+<main id="main"><div class="wrap" id="wrap">
+<div class="hero" id="hero"><span id="bigAtom"></span><h1>Hi, I'm Hurty.</h1><p>An AI built from scratch by Hurty Labs. Ask me anything.</p>
+<div class="chips"><button class="chip">Tell me a fun fact</button><button class="chip">What is the capital of France?</button><button class="chip">Write a short story about a robot</button><button class="chip">Explain what AI is</button></div></div>
+</div></main>
+<footer><div class="box"><textarea id="in" rows="1" placeholder="Message Hurty…"></textarea><button class="send" id="send" aria-label="Send">↑</button></div>
+<div class="note" id="note">Experimental AI made by a student · Hurty Labs is not a real company · Hurty can be wrong or strange</div></footer>
+<div class="modal" id="modal"><div class="card"><span id="mAtom"></span><h2>Enter your key</h2><p>Hurty Labs gave you a key that starts with <b>hurty-</b></p>
+<input id="keyIn" type="password" placeholder="hurty-..." autocomplete="off"><button id="keySave">Start chatting</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const atom=()=>$('atomT').content.firstElementChild.cloneNode(true);
+['hAtom','bigAtom','mAtom'].forEach(id=>$(id).appendChild(atom()));
+$('hAtom').firstChild.style.width=$('hAtom').firstChild.style.height='30px';
+let key='';try{key=localStorage.getItem('hurtykey')||''}catch(e){}
+const modal=$('modal');function askKey(){$('keyIn').value=key;modal.classList.add('show');$('keyIn').focus()}
+$('keySave').onclick=()=>{key=$('keyIn').value.trim();try{localStorage.setItem('hurtykey',key)}catch(e){}modal.classList.remove('show');$('in').focus()};
+$('keyIn').onkeydown=e=>{if(e.key==='Enter')$('keySave').click()};$('keyBtn').onclick=askKey;if(!key)askKey();
+const pick=$('pick');let models=[{id:'hurty4',name:'Hurty 4',by:'Hurty Labs'}];
+const cur=()=>models.find(m=>m.id===pick.value)||models[0];
+function setNote(){const m=cur();$('note').textContent=m.id==='hurty4'?'Experimental AI made by a student · Hurty Labs is not a real company · Hurty can be wrong or strange':
+m.name+' is made by '+m.by+', not Hurty Labs · Hurty Labs just hosts it · its makers\' terms and prohibited-use policy apply · it can be wrong'}
+pick.onchange=setNote;
+const NOTE='https://huggingface.co/datasets/hurtyai/hurty4-link/resolve/main/status.json';
+const LOCAL=/trycloudflare\.com$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
+let BASE=LOCAL?'':null;
+async function findBase(){if(LOCAL){BASE='';return true}
+try{const r=await fetch(NOTE+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+if(j.online&&j.url){BASE=String(j.url).replace(/\/$/,'');return true}}catch(e){}BASE=null;return false}
+function offline(){$('pill').classList.remove('on');$('ptext').textContent='Offline';
+const h=$('hero');if(h){h.querySelector('p').textContent="Hurty is sleeping right now 💤 Check back later!"}}
+async function status(again){if(BASE===null&&!(await findBase()))return offline();
+try{const r=await fetch(BASE+'/api/status?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+const h=$('hero');if(h)h.querySelector('p').textContent='An AI built from scratch by Hurty Labs. Ask me anything.';
+if(j.models&&j.models.length!==pick.options.length){models=j.models;const v=pick.value;pick.innerHTML='';models.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=(m.id==='hurty4'?'⚛ ':'💎 ')+m.name;pick.appendChild(o)});pick.value=models.some(m=>m.id===v)?v:'hurty4';setNote()}$('pill').classList.add('on');$('ptext').textContent='Online'}catch(e){if(!LOCAL&&!again){BASE=null;return status(true)}offline()}}
+status();setInterval(status,30000);
+const inp=$('in'),send=$('send'),wrap=$('wrap'),main=$('main');let busy=false;
+inp.oninput=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,160)+'px'};
+inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}};send.onclick=()=>go();
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>go(c.textContent));
+function bubble(who,model){const m=document.createElement('div');m.className='msg '+who;let holder=m;
+if(who==='ai'){const a=document.createElement('span');a.className='av';if(model.id==='hurty4'){a.appendChild(atom());a.firstChild.style.width=a.firstChild.style.height='34px'}else{a.classList.add('gem');a.textContent='💎'}m.appendChild(a);
+holder=document.createElement('div');const by=document.createElement('div');by.className='by';by.textContent=model.name+' · '+model.by;holder.appendChild(by);m.appendChild(holder)}
+const b=document.createElement('div');b.className='b';holder.appendChild(b);wrap.appendChild(m);main.scrollTop=1e9;return {m,b}}
+function typeOut(el,text){return new Promise(res=>{let i=0;const t=setInterval(()=>{i+=Math.max(1,Math.round(text.length/120));el.textContent=text.slice(0,i);main.scrollTop=1e9;if(i>=text.length){clearInterval(t);res()}},16)})}
+async function go(text){text=(text??inp.value).trim();if(!text||busy)return;if(!key){askKey();return}
+$('hero')&&$('hero').remove();busy=true;send.disabled=true;inp.value='';inp.oninput();
+const model=cur();bubble('me').b.textContent=text;const {m,b}=bubble('ai',model);m.classList.add('thinking');b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+const ask=()=>fetch(BASE+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({message:text,model:model.id})});
+try{if(BASE===null&&!(await findBase()))throw new Error('off');let r;
+try{r=await ask()}catch(e){if(LOCAL||!(await findBase()))throw e;r=await ask()}
+const j=await r.json();m.classList.remove('thinking');
+if(j.reply){b.textContent='';await typeOut(b,j.reply)}else{b.textContent='⚠️ '+(j.error||'something went wrong');b.classList.add('err');if(r.status===401)setTimeout(askKey,600)}}
+catch(e){m.classList.remove('thinking');b.textContent='⚠️ Hurty is offline right now. Try again later.';b.classList.add('err')}
+busy=false;send.disabled=false;inp.focus()}
+</script></body></html>
