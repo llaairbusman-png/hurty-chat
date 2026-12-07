@@ -89,7 +89,8 @@ const modal=$('modal');function askKey(){$('keyIn').value=key;modal.classList.ad
 $('keySave').onclick=()=>{key=$('keyIn').value.trim();try{localStorage.setItem('hurtykey',key)}catch(e){}modal.classList.remove('show');$('in').focus()};
 $('keyIn').onkeydown=e=>{if(e.key==='Enter')$('keySave').click()};$('keyBtn').onclick=askKey;if(!key)askKey();
 const pick=$('pick');let models=[{id:'hurty4',name:'Hurty 4',by:'Hurty Labs'}];
-const cur=()=>models.find(m=>m.id===pick.value)||models[0];
+let pickIds='';
+const cur=()=>models.find(m=>m.id===pick.value)||models[0]||{id:'',name:'No model',by:''};
 function setNote(){const m=cur();$('note').textContent=m.id==='hurty4'?'Experimental AI made by a student · Hurty Labs is not a real company · Hurty can be wrong or strange':
 m.name+' is made by '+m.by+', not Hurty Labs · Hurty Labs just hosts it · its makers\' terms and prohibited-use policy apply · it can be wrong'}
 pick.onchange=setNote;
@@ -104,7 +105,7 @@ const h=$('hero');if(h){h.querySelector('p').textContent="Hurty is sleeping righ
 async function status(again){if(BASE===null&&!(await findBase()))return offline();
 try{const r=await fetch(BASE+'/api/status?t='+Date.now(),{cache:'no-store'});const j=await r.json();
 const h=$('hero');if(h)h.querySelector('p').textContent='An AI built from scratch by Hurty Labs. Ask me anything.';
-if(j.models&&j.models.length!==pick.options.length){models=j.models;const v=pick.value;pick.innerHTML='';models.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=(m.id==='hurty4'?'⚛ ':'💎 ')+m.name;pick.appendChild(o)});pick.value=models.some(m=>m.id===v)?v:'hurty4';setNote()}$('pill').classList.add('on');$('ptext').textContent='Online'}catch(e){if(!LOCAL&&!again){BASE=null;return status(true)}offline()}}
+if(j.models){const ids=j.models.map(m=>m.id).join(',');if(ids!==pickIds){pickIds=ids;models=j.models;const v=pick.value;pick.innerHTML='';models.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=(m.id==='hurty4'?'⚛ ':'💎 ')+m.name;pick.appendChild(o)});if(!models.length){const o=document.createElement('option');o.textContent='(no models on right now)';pick.appendChild(o)}pick.value=models.some(m=>m.id===v)?v:(models[0]?models[0].id:'');setNote()}}$('pill').classList.add('on');$('ptext').textContent='Online'}catch(e){if(!LOCAL&&!again){BASE=null;return status(true)}offline()}}
 status();setInterval(status,30000);
 const inp=$('in'),send=$('send'),wrap=$('wrap'),main=$('main');let busy=false;
 inp.oninput=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,160)+'px'};
