@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hurty 4 · Hurty Labs</title>
+<title>Hurty AI · Hurty Labs</title>
 <style>
 :root{--bg:#0a0a0b;--panel:#141416;--line:#26262a;--text:#f2f2f3;--dim:#8b8b93;--me:#f2f2f3;--meText:#0a0a0b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,7 +67,7 @@ textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:
 <circle class="e" r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M94,50 A44,17 0 1,1 6,50 A44,17 0 1,1 94,50"/></circle>
 </g></g><circle class="nuc" cx="50" cy="50" r="16"/></svg></template>
 <header><span id="hAtom" style="width:30px;height:30px;display:block"></span>
-<div><div class="name">Hurty 4</div><div class="lab">by Hurty Labs</div></div>
+<div><div class="name">Hurty AI</div><div class="lab">by Hurty Labs</div></div>
 <select class="pick" id="pick" title="Choose a model" style="margin-left:auto"><option value="hurty4">⚛ Hurty 4</option></select>
 <div class="pill" id="pill" style="margin-left:0"><span class="dot"></span><span id="ptext">checking…</span></div>
 <button class="keybtn" id="keyBtn" title="Change your key">🔑 Key</button></header>
@@ -100,7 +100,7 @@ let BASE=LOCAL?'':null;
 async function findBase(){if(LOCAL){BASE='';return true}
 try{const r=await fetch(NOTE+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
 if(j.online&&j.url){BASE=String(j.url).replace(/\/$/,'');return true}}catch(e){}BASE=null;return false}
-function offline(){$('pill').classList.remove('on');$('ptext').textContent='Offline';
+function offline(){$('pill').classList.remove('on');$('ptext').textContent='Offline';pickIds='';pick.innerHTML='<option>(offline)</option>';
 const h=$('hero');if(h){h.querySelector('p').textContent="Hurty is sleeping right now 💤 Check back later!"}}
 async function status(again){if(BASE===null&&!(await findBase()))return offline();
 try{const r=await fetch(BASE+'/api/status?t='+Date.now(),{cache:'no-store'});const j=await r.json();
