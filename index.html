@@ -65,7 +65,7 @@ select.pick:hover{border-color:#3a3a42}
 @keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 /* floating chat bar */
 .dock{position:absolute;left:0;right:0;bottom:0;padding:40px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(11,11,13,0),var(--bg) 45%);pointer-events:none}
-.box{pointer-events:auto;max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:rgba(26,26,31,.92);backdrop-filter:blur(14px);border:1px solid #2e2e35;border-radius:26px;padding:10px 10px 10px 20px;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.02);transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.box{pointer-events:auto;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;position:relative;background:rgba(26,26,31,.92);backdrop-filter:blur(14px);border:1px solid #2e2e35;border-radius:24px;padding:12px 10px 10px 18px;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.02);transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
 .box:focus-within{border-color:#46464f;box-shadow:0 14px 50px rgba(0,0,0,.55),0 0 0 4px rgba(255,255,255,.04)}
 textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:inherit;font-size:15.5px;resize:none;max-height:180px;padding:8px 0;line-height:1.5}
 .send{width:40px;height:40px;border-radius:50%;border:none;background:#fff;color:#000;font-size:18px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),opacity .2s,background .2s}
@@ -73,6 +73,19 @@ textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:
 .send:disabled{opacity:.3;cursor:default;transform:none}
 .send.stop{background:#2a2a30;color:#fff;border:1px solid #44444c}
 .send .sq{width:12px;height:12px;border-radius:3px;background:#fff}
+.row{display:flex;align-items:center;gap:8px}.grow{flex:1}
+.mwrap{position:relative}
+.mpick{display:flex;align-items:center;gap:6px;background:none;border:1px solid transparent;color:var(--dim);border-radius:99px;padding:7px 12px;font-size:13.5px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mpick:hover,.mpick.open{background:#23232a;color:var(--text);border-color:#33333b}
+.mpick .car{font-size:10px;transition:transform .25s var(--ease)}.mpick.open .car{transform:rotate(180deg)}
+.mmenu{position:absolute;right:0;bottom:calc(100% + 10px);min-width:250px;background:#1b1b20;border:1px solid #303038;border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .2s var(--ease),transform .25s var(--ease);z-index:5}
+.mmenu.open{opacity:1;transform:none;pointer-events:auto}
+.mitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:11px;padding:9px 10px;cursor:pointer;transition:background .15s}
+.mitem:hover{background:#26262d}
+.mitem .ic{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
+.mitem .t{flex:1;min-width:0}.mitem .n{font-size:14px}.mitem .m{font-size:12px;color:var(--dim)}
+.mitem .ck{color:#fff;opacity:0;font-size:14px}.mitem.sel .ck{opacity:1}
+.mempty{padding:10px;color:var(--dim);font-size:13px}
 .note{max-width:760px;margin:10px auto 0;text-align:center;color:#5d5d66;font-size:11.5px;pointer-events:auto}
 /* key popup */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:20}
@@ -105,8 +118,7 @@ textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:
 <aside>
  <div class="brand"><span id="sAtom" style="width:32px;height:32px;display:block"></span><div><div class="name">Hurty AI</div><div class="lab">by Hurty Labs</div></div></div>
  <button class="newchat" id="newChat"><span class="plus">＋</span> New chat</button>
- <div class="side-label">Model</div>
- <select class="pick" id="pick" title="Choose a model"><option>(checking…)</option></select>
+ <select class="pick" id="pick" style="display:none"><option>(checking…)</option></select>
  <div class="spacer"></div>
  <div class="pill" id="pill"><span class="dot"></span><span id="ptext">checking…</span></div>
  <button class="keybtn" id="keyBtn">🔑 Change key</button>
@@ -116,7 +128,8 @@ textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:
 <div class="main">
  <div class="topbar"><button class="menu" id="menu" aria-label="Menu">☰</button><b>Hurty AI</b></div>
  <div id="scroll"><div class="wrap" id="wrap"></div></div>
- <div class="dock"><div class="box"><textarea id="in" rows="1" placeholder="Message Hurty…"></textarea><button class="send" id="send" aria-label="Send">↑</button></div>
+ <div class="dock"><div class="box"><textarea id="in" rows="1" placeholder="Message Hurty…"></textarea>
+ <div class="row"><span class="grow"></span><div class="mwrap"><button class="mpick" id="mbtn" aria-label="Choose a model"><span id="mname">checking…</span><span class="car">▾</span></button><div class="mmenu" id="mmenu"></div></div><button class="send" id="send" aria-label="Send">↑</button></div></div>
  <div class="note" id="note">Experimental AI made by a student · Hurty Labs is not a real company · Hurty can be wrong or strange</div></div>
 </div></div>
 <div class="modal" id="modal"><div class="card"><span id="mAtom"></span><h2>Enter your key</h2><p>Hurty Labs gave you a key that starts with <b>hurty-</b></p>
@@ -136,7 +149,19 @@ const pick=$('pick');let models=[];let pickIds=null;
 const cur=()=>models.find(m=>m.id===pick.value)||models[0]||{id:'',name:'No model',by:''};
 function setNote(){const m=cur();$('note').textContent=(!m.id||m.id==='hurty4')?'Experimental AI made by a student · Hurty Labs is not a real company · Hurty can be wrong or strange':
 m.name+' is made by '+m.by+', not Hurty Labs · Hurty Labs just hosts it · its makers\' terms and prohibited-use policy apply · it can be wrong'}
-pick.onchange=setNote;
+const mbtn=$('mbtn'),mmenu=$('mmenu');
+function icon(m){const s=document.createElement('span');s.className='ic';if(m.id==='hurty4')s.appendChild(atom('22px'));else{s.classList.add('gem');s.style.borderRadius='50%';s.style.fontSize='13px';s.textContent='💎'}return s}
+function renderMenu(){const c=cur();$('mname').textContent=c.id?c.name:(pickIds===''?'(offline)':'checking…');mmenu.innerHTML='';
+if(!models.length){const d=document.createElement('div');d.className='mempty';d.textContent=pickIds===''?'Hurty is offline right now.':'No models on right now.';mmenu.appendChild(d);return}
+models.forEach(m=>{const b=document.createElement('button');b.className='mitem'+(m.id===c.id?' sel':'');b.appendChild(icon(m));
+const t=document.createElement('span');t.className='t';const n=document.createElement('div');n.className='n';n.textContent=m.name;const s=document.createElement('div');s.className='m';s.textContent='by '+m.by;t.append(n,s);
+const k=document.createElement('span');k.className='ck';k.textContent='✓';b.append(t,k);
+b.onclick=e=>{e.stopPropagation();pick.value=m.id;setNote();renderMenu();closeMenu()};mmenu.appendChild(b)})}
+function closeMenu(){mmenu.classList.remove('open');mbtn.classList.remove('open')}
+mbtn.onclick=e=>{e.stopPropagation();renderMenu();mmenu.classList.toggle('open');mbtn.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!mmenu.contains(e.target))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+pick.onchange=()=>{setNote();renderMenu()};
 /* ---- finding Hurty (the note) ---- */
 const NOTE='https://huggingface.co/datasets/hurtyai/hurty4-link/resolve/main/status.json';
 const LOCAL=/trycloudflare\.com$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
@@ -145,14 +170,14 @@ async function findBase(){if(LOCAL){BASE='';return true}
 try{const r=await fetch(NOTE+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
 if(j.online&&j.url){BASE=String(j.url).replace(/\/$/,'');return true}}catch(e){}BASE=null;return false}
 function heroText(t){const p=document.querySelector('.hero p');if(p)p.textContent=t}
-function offline(){isOnline=false;$('pill').classList.remove('on');$('ptext').textContent='Offline';pickIds='';pick.innerHTML='<option>(offline)</option>';models=[];heroText("Hurty is sleeping right now 💤 Check back later!")}
+function offline(){isOnline=false;$('pill').classList.remove('on');$('ptext').textContent='Offline';pickIds='';pick.innerHTML='<option>(offline)</option>';models=[];renderMenu();heroText("Hurty is sleeping right now 💤 Check back later!")}
 async function status(again){if(BASE===null&&!(await findBase()))return offline();
 try{const r=await fetch(BASE+'/api/status?t='+Date.now(),{cache:'no-store'});const j=await r.json();
 isOnline=true;heroText('An AI built from scratch by Hurty Labs. Ask me anything.');
 if(j.models){const ids=j.models.map(m=>m.id).join(',');if(ids!==pickIds){pickIds=ids;models=j.models;const v=pick.value;pick.innerHTML='';
 models.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=(m.id==='hurty4'?'⚛ ':'💎 ')+m.name;pick.appendChild(o)});
 if(!models.length){const o=document.createElement('option');o.textContent='(no models on right now)';pick.appendChild(o)}
-pick.value=models.some(m=>m.id===v)?v:(models[0]?models[0].id:'');setNote()}}
+pick.value=models.some(m=>m.id===v)?v:(models[0]?models[0].id:'');setNote();renderMenu()}}
 $('pill').classList.add('on');$('ptext').textContent='Online'}catch(e){if(!LOCAL&&!again){BASE=null;return status(true)}offline()}}
 status();setInterval(status,30000);
 /* ---- chat ---- */
