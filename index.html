@@ -94,6 +94,10 @@ textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:
 .mitem .ic{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
 .mitem .t{flex:1;min-width:0}.mitem .n{font-size:14px}.mitem .m{font-size:12px;color:var(--dim)}
 .mitem .ck{color:#fff;opacity:0;font-size:14px}.mitem.sel .ck{opacity:1}
+.protag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;color:#1a1400;background:linear-gradient(135deg,#ffd76a,#f5b83d);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.mitem.locked{opacity:.55}
+.probadge{display:none;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1a1400;background:linear-gradient(135deg,#ffd76a,#f5b83d);border-radius:10px;padding:7px 10px}
+.probadge.show{display:flex}
 .mempty{padding:10px;color:var(--dim);font-size:13px}
 .note{max-width:760px;margin:10px auto 0;text-align:center;color:#5d5d66;font-size:11.5px;pointer-events:auto}
 /* key popup */
@@ -129,6 +133,7 @@ textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:
  <button class="newchat" id="newChat"><span class="plus">＋</span> New chat</button>
  <select class="pick" id="pick" style="display:none"><option>(checking…)</option></select>
  <div class="spacer"></div>
+ <div class="probadge" id="probadge">⭐ Hurty Pro member</div>
  <div class="pill" id="pill"><span class="dot"></span><span id="ptext">checking…</span></div>
  <button class="keybtn" id="keyBtn">🔑 Change key</button>
  <div class="small">Chats aren't saved. Starting a new chat erases this one.</div>
@@ -151,10 +156,12 @@ const app=$('app');$('menu').onclick=()=>app.classList.add('open');$('shade').on
 /* ---- key ---- */
 let key='';try{key=localStorage.getItem('hurtykey')||''}catch(e){}
 const modal=$('modal');function askKey(){$('keyIn').value=key;modal.classList.add('show');setTimeout(()=>$('keyIn').focus(),50)}
-$('keySave').onclick=()=>{key=$('keyIn').value.trim();try{localStorage.setItem('hurtykey',key)}catch(e){}modal.classList.remove('show');$('in').focus()};
+$('keySave').onclick=()=>{key=$('keyIn').value.trim();try{localStorage.setItem('hurtykey',key)}catch(e){}modal.classList.remove('show');$('in').focus();if(typeof whoami==='function')whoami()};
 $('keyIn').onkeydown=e=>{if(e.key==='Enter')$('keySave').click()};$('keyBtn').onclick=()=>{app.classList.remove('open');askKey()};if(!key)askKey();
 /* ---- models ---- */
-const pick=$('pick');let models=[];let pickIds=null;
+const pick=$('pick');let models=[];let pickIds=null;let me={pro:false};
+async function whoami(){if(BASE===null||!key){me={pro:false}}else{try{const r=await fetch(BASE+'/api/me',{headers:{'Authorization':'Bearer '+key},cache:'no-store'});me=r.ok?await r.json():{pro:false}}catch(e){}}
+$('probadge').classList.toggle('show',!!me.pro);if(typeof renderMenu==='function')renderMenu()}
 const cur=()=>models.find(m=>m.id===pick.value)||models[0]||{id:'',name:'No model',by:''};
 function setNote(){const m=cur();$('note').textContent=(!m.id||m.id==='hurty4')?'Experimental AI made by a student · Hurty Labs is not a real company · Hurty can be wrong or strange':
 m.name+' is made by '+m.by+', not Hurty Labs · Hurty Labs just hosts it · its makers\' terms and prohibited-use policy apply · it can be wrong'}
@@ -163,7 +170,7 @@ function icon(m){const s=document.createElement('span');s.className='ic';if(m.id
 function renderMenu(){const c=cur();$('mname').textContent=c.id?c.name:(pickIds===''?'(offline)':'checking…');mmenu.innerHTML='';
 if(!models.length){const d=document.createElement('div');d.className='mempty';d.textContent=pickIds===''?'Hurty is offline right now.':'No models on right now.';mmenu.appendChild(d);return}
 models.forEach(m=>{const b=document.createElement('button');b.className='mitem'+(m.id===c.id?' sel':'');b.appendChild(icon(m));
-const t=document.createElement('span');t.className='t';const n=document.createElement('div');n.className='n';n.textContent=m.name;const s=document.createElement('div');s.className='m';s.textContent='by '+m.by;t.append(n,s);
+if(m.pro&&!me.pro)b.classList.add('locked');const t=document.createElement('span');t.className='t';const n=document.createElement('div');n.className='n';n.textContent=m.name;if(m.pro){const pt=document.createElement('span');pt.className='protag';pt.textContent='PRO';n.appendChild(pt)}const s=document.createElement('div');s.className='m';s.textContent='by '+m.by+(m.pro&&!me.pro?' · Pro members only':'');t.append(n,s);
 const k=document.createElement('span');k.className='ck';k.textContent='✓';b.append(t,k);
 b.onclick=e=>{e.stopPropagation();pick.value=m.id;setNote();renderMenu();closeMenu()};mmenu.appendChild(b)})}
 function closeMenu(){mmenu.classList.remove('open');mbtn.classList.remove('open')}
@@ -187,7 +194,7 @@ if(j.models){const ids=j.models.map(m=>m.id).join(',');if(ids!==pickIds){pickIds
 models.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=(m.id==='hurty4'?'⚛ ':'💎 ')+m.name;pick.appendChild(o)});
 if(!models.length){const o=document.createElement('option');o.textContent='(no models on right now)';pick.appendChild(o)}
 pick.value=models.some(m=>m.id===v)?v:(models[0]?models[0].id:'');setNote();renderMenu()}}
-$('pill').classList.add('on');$('ptext').textContent='Online'}catch(e){if(!LOCAL&&!again){BASE=null;return status(true)}offline()}}
+$('pill').classList.add('on');$('ptext').textContent='Online';whoami()}catch(e){if(!LOCAL&&!again){BASE=null;return status(true)}offline()}}
 status();setInterval(status,30000);
 /* ---- chat ---- */
 const inp=$('in'),send=$('send'),wrap=$('wrap'),scroller=$('scroll');let busy=false,ctrl=null,stopTyping=null;
