@@ -59,6 +59,15 @@ select.pick:hover{border-color:#3a3a42}
 .holder{min-width:0;flex:1}
 .by{font-size:12px;color:var(--dim);margin:2px 0 4px}
 .b{white-space:pre-wrap;word-wrap:break-word;font-size:15.5px;line-height:1.65}
+.b.md{white-space:normal}
+.b.md p{margin:0 0 10px}.b.md p:last-child{margin-bottom:0}
+.b.md b{font-weight:650;color:#fff}.b.md i{font-style:italic}
+.b.md code{font-family:Consolas,Menlo,monospace;font-size:13.5px;background:#202027;border:1px solid #2c2c34;border-radius:6px;padding:1px 6px}
+.b.md pre{background:#141418;border:1px solid #2a2a31;border-radius:12px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto}
+.b.md pre code{background:none;border:none;padding:0;font-size:13px;white-space:pre}
+.b.md ul,.b.md ol{margin:4px 0 10px 22px}.b.md li{margin:3px 0}
+.b.md h3,.b.md h4,.b.md h5{font-size:16.5px;margin:12px 0 6px;font-weight:650}
+.b.md a{color:#9cc3ff}
 .err{color:#ff8a80}.stopped{color:var(--dim);font-size:13px;margin-top:6px;font-style:italic}
 .typing{display:inline-flex;gap:5px;padding-top:8px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:bob 1.2s var(--ease) infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -199,9 +208,30 @@ function bubble(who,model){const m=document.createElement('div');m.className='ms
 if(who==='ai'){const a=document.createElement('span');a.className='av';if(model.id==='hurty4')a.appendChild(atom('34px'));else{a.classList.add('gem');a.textContent='💎'}m.appendChild(a);
 holder=document.createElement('div');holder.className='holder';const by=document.createElement('div');by.className='by';by.textContent=model.name+' · '+model.by;holder.appendChild(by);m.appendChild(holder)}
 const b=document.createElement('div');b.className='b';holder.appendChild(b);wrap.appendChild(m);down();return {m,b,holder}}
-function typeOut(el,text){return new Promise(res=>{const words=text.split(/(\s+)/);let i=0,last=0,done=false;
+const BT=String.fromCharCode(96),FENCE=BT+BT+BT;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+const reCode=new RegExp(BT+'([^'+BT+'\\n]+)'+BT,'g');
+function inline(t){t=esc(t);const stars=[];t=t.replace(/\*{3,}/g,x=>{stars.push(x);return '\u0000'+(stars.length-1)+'\u0000'});
+t=t.replace(reCode,'<code>$1</code>');
+t=t.replace(/\*\*(?!\s)([^*\n]+?)(?<!\s)\*\*/g,'<b>$1</b>').replace(/__([^_\n]+?)__/g,'<b>$1</b>');
+t=t.replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![*\w])/g,'$1<i>$2</i>');
+t=t.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+return t.replace(/\u0000(\d+)\u0000/g,(x,n)=>stars[+n])}
+function blocks(src){let out='',list=null,para=[];
+const flushP=()=>{if(para.length){out+='<p>'+para.join('<br>')+'</p>';para=[]}};
+const flushL=()=>{if(list){out+='<'+list.t+'>'+list.items.map(x=>'<li>'+x+'</li>').join('')+'</'+list.t+'>';list=null}};
+src.split('\n').forEach(line=>{let m;
+if(!line.trim()){flushP();flushL();return}
+if((m=line.match(/^\s*(#{1,4})\s+(.*)$/))){flushP();flushL();out+='<h'+(m[1].length+2)+'>'+inline(m[2])+'</h'+(m[1].length+2)+'>';return}
+if((m=line.match(/^\s*[-*•]\s+(.*)$/))){flushP();if(!list||list.t!=='ul'){flushL();list={t:'ul',items:[]}}list.items.push(inline(m[1]));return}
+if((m=line.match(/^\s*\d+[.)]\s+(.*)$/))){flushP();if(!list||list.t!=='ol'){flushL();list={t:'ol',items:[]}}list.items.push(inline(m[1]));return}
+flushL();para.push(inline(line))});
+flushP();flushL();return out}
+function md(src){const parts=src.split(FENCE);let out='';
+parts.forEach((part,i)=>{if(i%2===1){out+='<pre><code>'+esc(part.replace(/^[A-Za-z0-9+#-]*\n/,''))+'</code></pre>'}else out+=blocks(part)});return out}
+function typeOut(el,text){el.classList.add('md');return new Promise(res=>{const words=text.split(/(\s+)/);let i=0,last=0,done=false;
 stopTyping=()=>{if(!done){done=true;res(false)}};
-function step(t){if(done)return;if(t-last>28){i+=1+Math.floor(words.length/150);el.textContent=words.slice(0,i).join('');down();last=t}
+function step(t){if(done)return;if(t-last>28){i+=1+Math.floor(words.length/150);el.innerHTML=md(words.slice(0,i).join(''));down();last=t}
 if(i>=words.length){done=true;stopTyping=null;res(true)}else requestAnimationFrame(step)}requestAnimationFrame(step)})}
 async function go(text){text=(text??inp.value).trim();if(!text||busy)return;if(!key){askKey();return}
 const h=$('hero');if(h){h.classList.add('leaving');await new Promise(r=>setTimeout(r,220));h.remove()}
