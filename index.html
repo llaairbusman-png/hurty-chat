@@ -60,6 +60,7 @@ select.pick:hover{border-color:#3a3a42}
 .by{font-size:12px;color:var(--dim);margin:2px 0 4px}
 .b{white-space:pre-wrap;word-wrap:break-word;font-size:15.5px;line-height:1.65}
 .b.md{white-space:normal}
+.thought{margin:0 0 8px;font-size:13px;opacity:.7}.thought summary{cursor:pointer}.thought div{white-space:pre-wrap;border-left:2px solid currentColor;padding:4px 0 4px 10px;margin-top:4px;max-height:220px;overflow:auto}
 .b.md p{margin:0 0 10px}.b.md p:last-child{margin-bottom:0}
 .b.md b{font-weight:650;color:#fff}.b.md i{font-style:italic}
 .b.md code{font-family:Consolas,Menlo,monospace;font-size:13.5px;background:#202027;border:1px solid #2c2c34;border-radius:6px;padding:1px 6px}
@@ -68,7 +69,7 @@ select.pick:hover{border-color:#3a3a42}
 .b.md ul,.b.md ol{margin:4px 0 10px 22px}.b.md li{margin:3px 0}
 .b.md h3,.b.md h4,.b.md h5{font-size:16.5px;margin:12px 0 6px;font-weight:650}
 .b.md a{color:#9cc3ff}
-.err{color:#ff8a80}.stopped{color:var(--dim);font-size:13px;margin-top:6px;font-style:italic}
+.err{color:#ff8a80}.waitnote{color:var(--dim);font-size:14px}.stopped{color:var(--dim);font-size:13px;margin-top:6px;font-style:italic}
 .typing{display:inline-flex;gap:5px;padding-top:8px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:bob 1.2s var(--ease) infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
@@ -245,15 +246,29 @@ const h=$('hero');if(h){h.classList.add('leaving');await new Promise(r=>setTimeo
 setBusy(true);inp.value='';grow();
 const model=cur();bubble('me').b.textContent=text;const {m,b,holder}=bubble('ai',model);m.classList.add('thinking');b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
 ctrl=new AbortController();
-const ask=()=>fetch(BASE+'/api/chat',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({message:text,model:model.id})});
+const ask=()=>fetch(BASE+'/api/chat',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({message:text,model:model.id,stream:true})});
 let stoppedNote=false;
 try{if(!model.id)throw new Error(isOnline?'nomodel':'off');if(BASE===null&&!(await findBase()))throw new Error('off');let r;
 try{r=await ask()}catch(e){if(e.name==='AbortError'||LOCAL||!(await findBase()))throw e;r=await ask()}
-const j=await r.json();m.classList.remove('thinking');
+if((r.headers.get('content-type')||'').indexOf('text/event-stream')>=0){
+/* words arrive while Hurty is still writing */
+const rd=r.body.getReader(),dec=new TextDecoder();let buf='',got='',done=false,err='',th=null;
+for(;;){const x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});let i;
+while((i=buf.indexOf('\n\n'))>=0){const ln=buf.slice(0,i);buf=buf.slice(i+2);if(ln.indexOf('data: ')!==0)continue;let e;try{e=JSON.parse(ln.slice(6))}catch(_){continue}
+if(e.wait!==undefined&&!got){b.innerHTML='';const w=document.createElement('span');w.className='waitnote';w.textContent=e.wait>0?'⏳ In line: '+e.wait+(e.wait===1?' person':' people')+' ahead of you':'⏳ Starting…';b.appendChild(w);down()}
+if(e.start&&!got)b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+if(e.thought!==undefined&&!got){if(!th){b.innerHTML='';th=document.createElement('details');th.className='thought';th.open=true;th.innerHTML='<summary>💭 Thinking…</summary><div></div>';b.parentNode.insertBefore(th,b)}th.lastChild.textContent=e.thought;down()}
+if(e.text!==undefined){if(!got){m.classList.remove('thinking');b.classList.add('md');if(th){th.open=false;th.firstChild.textContent='💭 See how it thought'}}got=e.text;b.innerHTML=md(got);down()}
+if(e.done)done=true;if(e.error)err=e.error}}
+m.classList.remove('thinking');
+if(err&&!got){b.textContent='⚠️ '+err;b.classList.add('err')}
+else if(!got){b.textContent=done?"(Hurty didn't know what to say.)":'⚠️ The connection dropped. Try again.';if(!done)b.classList.add('err')}
+else if(!done){const s=document.createElement('div');s.className='stopped';s.textContent='⚠️ The answer got cut off';holder.appendChild(s);down()}}
+else{const j=await r.json();m.classList.remove('thinking');
 if(j.reply){b.textContent='';const finished=await typeOut(b,j.reply);if(!finished)stoppedNote=true}
-else{b.textContent='⚠️ '+(j.error||'something went wrong');b.classList.add('err');if(r.status===401)setTimeout(askKey,600)}}
+else{b.textContent='⚠️ '+(j.error||'something went wrong');b.classList.add('err');if(r.status===401)setTimeout(askKey,600)}}}
 catch(e){m.classList.remove('thinking');
-if(e.name==='AbortError'){b.textContent='';stoppedNote=true}
+if(e.name==='AbortError'){if(!b.classList.contains('md'))b.textContent='';stoppedNote=true}
 else{b.textContent=e.message==='nomodel'?'⚠️ No model is available right now.':'⚠️ Hurty is offline right now. Try again later.';b.classList.add('err')}}
 if(stoppedNote){const s=document.createElement('div');s.className='stopped';s.textContent='⏹ Stopped';holder.appendChild(s);down()}
 ctrl=null;setBusy(false);inp.focus()}
