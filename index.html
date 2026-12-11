@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hurty AI · Hurty Labs</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png">
 <style>
 :root{--bg:#0b0b0d;--side:#111114;--panel:#17171b;--line:#26262c;--text:#f2f2f4;--dim:#8d8d96;--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -136,6 +138,7 @@ textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font:
  <div class="spacer"></div>
  <div class="probadge" id="probadge">⭐ Hurty Pro member</div>
  <div class="pill" id="pill"><span class="dot"></span><span id="ptext">checking…</span></div>
+ <button class="keybtn" id="installBtn" style="display:none">⬇️ Install Hurty app</button>
  <button class="keybtn" id="keyBtn">🔑 Change key</button>
  <div class="small">Chats aren't saved. Starting a new chat erases this one.</div>
 </aside>
@@ -272,4 +275,9 @@ if(e.name==='AbortError'){if(!b.classList.contains('md'))b.textContent='';stoppe
 else{b.textContent=e.message==='nomodel'?'⚠️ No model is available right now.':'⚠️ Hurty is offline right now. Try again later.';b.classList.add('err')}}
 if(stoppedNote){const s=document.createElement('div');s.className='stopped';s.textContent='⏹ Stopped';holder.appendChild(s);down()}
 ctrl=null;setBusy(false);inp.focus()}
+/* ---- installable app ---- */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!LOCAL)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('installBtn').style.display='block'});
+$('installBtn').onclick=async()=>{if(!installEv)return;installEv.prompt();await installEv.userChoice;installEv=null;$('installBtn').style.display='none'};
+window.addEventListener('appinstalled',()=>{$('installBtn').style.display='none'});
 </script></body></html>
