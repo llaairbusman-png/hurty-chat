@@ -124,6 +124,51 @@ textarea::placeholder{color:var(--dim)}
 .sethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .x{background:none;border:none;font-size:20px;color:var(--dim);border-radius:8px;width:32px;height:32px}.x:hover{background:var(--panel)}
 .shade{display:none}
+
+/* ---------- create menu, Hurty Docs / Slides / Artifacts ---------- */
+.tool{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--dim);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.tool:hover,.tool.open{background:var(--raise);color:var(--text)}
+.makewrap{position:relative}
+.makemenu{position:absolute;left:0;bottom:calc(100% + 10px);min-width:260px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.25);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:10}
+.makemenu.open{opacity:1;transform:none;pointer-events:auto}
+.makemenu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:9px 10px}
+.makemenu button:hover{background:var(--panel)}
+.makemenu .mi{font-size:18px;width:24px;text-align:center}.makemenu .mt{font-size:14px}.makemenu .ms{font-size:12px;color:var(--dim)}
+.modechip{display:none;align-items:center;gap:4px;font-size:13px;background:var(--raise);border:1px solid var(--line);border-radius:99px;padding:3px 4px 3px 11px;color:var(--text)}
+.modechip.show{display:inline-flex}
+.modechip button{border:none;background:none;color:var(--dim);font-size:15px;width:22px;height:22px;border-radius:50%}
+.modechip button:hover{background:var(--panel);color:var(--text)}
+.hcard{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel);transition:border-color .15s,transform .15s}
+.hcard:hover{border-color:var(--dim)}.hcard:active{transform:scale(.99)}
+.hcard .hic{width:42px;height:42px;border-radius:10px;background:var(--raise);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.hcard .ht{font-weight:600;font-size:15px}.hcard .hs{font-size:12.5px;color:var(--dim);margin-top:2px}
+.hcard.writing{cursor:default}.hcard.writing .hic{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.viewer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .32s var(--ease);z-index:25;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.25)}
+.viewer.show{transform:none}
+.vhead{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.vhead .vi{font-size:18px;padding:0 4px}.vhead .vt{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbtn{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;color:var(--text)}
+.vbtn:hover{background:var(--panel)}
+.vbody{flex:1;overflow:auto;position:relative}
+.docview{max-width:700px;margin:0 auto;padding:36px 40px 60px;font-size:16px;line-height:1.75}
+.docview h3{font-size:28px;margin:0 0 18px;letter-spacing:-.3px}.docview h4{font-size:20px;margin:26px 0 10px}.docview h5{font-size:17px}
+.deck{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:16px}
+.slide{width:100%;max-width:680px;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 44px;display:flex;flex-direction:column;justify-content:center;overflow:auto;animation:fadeUp .25s var(--ease) both}
+.slide.title{text-align:center;align-items:center;background:linear-gradient(135deg,var(--panel),var(--raise))}
+.slide.title h2{font-size:34px}.slide h2{font-size:26px;margin-bottom:14px;letter-spacing:-.3px}
+.slide ul,.slide ol{margin-left:22px;font-size:18px;line-height:1.7}.slide p{font-size:18px;line-height:1.6;margin-bottom:8px}
+.deckbar{display:flex;gap:12px;align-items:center;color:var(--dim);font-size:13px}
+.deckbar button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);font-size:15px}
+.deckbar button:hover{background:var(--panel)}
+.artframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+@media (max-width:800px){.docview{padding:24px 20px 50px}.slide{padding:22px 24px}.slide.title h2{font-size:26px}.slide h2{font-size:21px}.slide ul,.slide p{font-size:15.5px}}
+/* polish */
+.msg.ai .b.md{animation:none}
+.b.md p,.b.md li{text-wrap:pretty}
+.box{box-shadow:0 4px 24px rgba(0,0,0,.10)}
+.chip{display:flex;gap:10px;align-items:center}
+.chip .ci{font-size:16px}
 .row{display:flex;align-items:center;gap:6px}.grow{flex:1}
 .toptitle{font-size:17px;font-weight:600;padding:0 8px}
 @media (max-width:800px){
@@ -159,9 +204,14 @@ textarea::placeholder{color:var(--dim)}
   <b class="toptitle">Hurty AI</b></div>
  <div id="scroll"><div class="wrap" id="wrap"></div></div>
  <div class="dock"><div class="box"><textarea id="in" rows="1" placeholder="Message Hurty"></textarea>
- <div class="row"><span class="grow"></span><div class="mwrap"><button class="mpick" id="mbtn" aria-label="Choose a model"><span id="mname">Hurty AI</span><span class="car">▾</span></button><div class="mmenu" id="mmenu"></div></div><button class="send" id="send" aria-label="Send">↑</button></div></div>
+ <div class="row"><div class="makewrap"><button class="tool" id="plusBtn" aria-label="Create a Hurty Doc, Slides or Artifact" title="Create">＋</button><div class="makemenu" id="makeMenu">
+  <button data-mode="doc"><span class="mi">📄</span><span><div class="mt">Hurty Doc</div><div class="ms">A written document</div></span></button>
+  <button data-mode="slides"><span class="mi">📊</span><span><div class="mt">Hurty Slides</div><div class="ms">A slide deck to present</div></span></button>
+  <button data-mode="artifact"><span class="mi">✨</span><span><div class="mt">Hurty Artifact</div><div class="ms">A small web app or page</div></span></button></div></div>
+ <span class="modechip" id="modechip"><span></span><button id="modeX" aria-label="Back to normal chat">×</button></span><span class="grow"></span><div class="mwrap"><button class="mpick" id="mbtn" aria-label="Choose a model"><span id="mname">Hurty AI</span><span class="car">▾</span></button><div class="mmenu" id="mmenu"></div></div><button class="send" id="send" aria-label="Send">↑</button></div></div>
  <div class="note" id="note">Experimental AI made by a student · Hurty can make mistakes</div></div>
 </div></div>
+<div class="viewer" id="viewer"><div class="vhead"><span class="vi" id="vIcon"></span><span class="vt" id="vTitle"></span><button class="vbtn" id="vCopy">Copy</button><button class="vbtn" id="vDown">Download</button><button class="x" id="vClose" aria-label="Close">×</button></div><div class="vbody" id="vBody"></div></div>
 <div class="modal" id="modal"><div class="card"><div class="atomwrap" id="mAtom"></div><h2>Enter your key</h2><p class="sub">Hurty Labs gave you a key that starts with <b>hurty-</b></p>
 <input id="keyIn" type="password" placeholder="hurty-..." autocomplete="off"><button class="btn" id="keySave">Start chatting</button></div></div>
 <div class="modal" id="setModal"><div class="card">
@@ -226,7 +276,7 @@ function down(){scroller.scrollTop=scroller.scrollHeight}
 function hero(){wrap.innerHTML='';const h=document.createElement('div');h.className='hero';h.id='hero';h.appendChild(atom());
 const t=document.createElement('h1');t.textContent="Hi, I'm Hurty.";const p=document.createElement('p');
 p.textContent=(isOnline||pickIds===null)?'An AI built from scratch by Hurty Labs. Ask me anything.':"Hurty is sleeping right now 💤 Check back later!";
-const c=document.createElement('div');c.className='chips';['Tell me a fun fact','What is the capital of France?','Write a short story about a robot','Explain what AI is'].forEach(x=>{const b=document.createElement('button');b.className='chip';b.textContent=x;b.onclick=()=>go(x);c.appendChild(b)});
+const c=document.createElement('div');c.className='chips';[['💡','Tell me a fun fact'],['🌍','What is the capital of France?'],['🤖','Write a short story about a robot'],['📊','Make slides about the solar system','slides']].forEach(([ic,x,mo])=>{const b=document.createElement('button');b.className='chip';const i=document.createElement('span');i.className='ci';i.textContent=ic;b.append(i,document.createTextNode(x));b.onclick=()=>{if(mo)setMode(mo);go(x)};c.appendChild(b)});
 h.append(t,p,c);wrap.appendChild(h)}
 hero();
 function setBusy(on){busy=on;if(on){send.classList.add('stop');send.innerHTML='<span class="sq"></span>';send.setAttribute('aria-label','Stop')}else{send.classList.remove('stop');send.textContent='↑';send.setAttribute('aria-label','Send')}}
@@ -267,9 +317,9 @@ if(i>=words.length){done=true;stopTyping=null;res(true)}else requestAnimationFra
 async function go(text){text=(text??inp.value).trim();if(!text||busy)return;if(!key){askKey();return}
 const h=$('hero');if(h){h.classList.add('leaving');await new Promise(r=>setTimeout(r,220));h.remove()}
 setBusy(true);inp.value='';grow();
-const model=cur();bubble('me').b.textContent=text;const {m,b,holder}=bubble('ai',model);m.classList.add('thinking');b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+const model=cur();const mode=makeMode;setMode('');bubble('me').b.textContent=(mode?MAKE[mode].icon+' '+MAKE[mode].name+': ':'')+text;const {m,b,holder}=bubble('ai',model);m.classList.add('thinking');const sm=smoother(b);let card=null;stopTyping=()=>sm.stop();b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
 ctrl=new AbortController();
-const ask=()=>fetch(BASE+'/api/chat',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({message:text,model:model.id,stream:true,name:getName()||undefined})});
+const ask=()=>fetch(BASE+'/api/chat',{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({message:text,model:model.id,stream:true,name:getName()||undefined,make:mode||undefined})});
 let stoppedNote=false;
 try{if(!model.id)throw new Error(isOnline?'nomodel':'off');if(BASE===null&&!(await findBase()))throw new Error('off');let r;
 try{r=await ask()}catch(e){if(e.name==='AbortError'||LOCAL||!(await findBase()))throw e;r=await ask()}
@@ -281,21 +331,77 @@ while((i=buf.indexOf('\n\n'))>=0){const ln=buf.slice(0,i);buf=buf.slice(i+2);if(
 if(e.wait!==undefined&&!got){b.innerHTML='';const w=document.createElement('span');w.className='waitnote';w.textContent=e.wait>0?'⏳ In line: '+e.wait+(e.wait===1?' person':' people')+' ahead of you':'⏳ Starting…';b.appendChild(w);down()}
 if(e.start&&!got)b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
 if(e.thought!==undefined&&!got){if(!th){b.innerHTML='';th=document.createElement('details');th.className='thought';th.open=true;th.innerHTML='<summary>💭 Thinking…</summary><div></div>';b.parentNode.insertBefore(th,b)}th.lastChild.textContent=e.thought;down()}
-if(e.text!==undefined){if(!got){m.classList.remove('thinking');b.classList.add('md');if(th){th.open=false;th.firstChild.textContent='💭 See how it thought'}}got=e.text;b.innerHTML=md(got);down()}
+if(e.text!==undefined){if(!got){m.classList.remove('thinking');b.classList.add('md');if(th){th.open=false;th.firstChild.textContent='💭 See how it thought'}}got=e.text;if(mode){if(!card){b.classList.remove('md');b.innerHTML='';card=writingCard(mode);b.appendChild(card.el)}card.update(got)}else sm.set(got)}
 if(e.done)done=true;if(e.error)err=e.error}}
-m.classList.remove('thinking');
+if(!mode)await sm.finish();m.classList.remove('thinking');
+if(mode&&got){b.innerHTML='';b.appendChild(makeCard(mode,got));if(done)openViewer(mode,got)}
 if(err&&!got){b.textContent='⚠️ '+err;b.classList.add('err')}
 else if(!got){b.textContent=done?"(Hurty didn't know what to say.)":'⚠️ The connection dropped. Try again.';if(!done)b.classList.add('err')}
 else if(!done){const s=document.createElement('div');s.className='stopped';s.textContent='⚠️ The answer got cut off';holder.appendChild(s);down()}
 if(got)addActs(holder,got,text)}
 else{const j=await r.json();m.classList.remove('thinking');
-if(j.reply){b.textContent='';const finished=await typeOut(b,j.reply);if(!finished)stoppedNote=true;addActs(holder,j.reply,text)}
+if(j.reply&&mode){b.innerHTML='';b.appendChild(makeCard(mode,j.reply));openViewer(mode,j.reply)}
+else if(j.reply){b.textContent='';const finished=await typeOut(b,j.reply);if(!finished)stoppedNote=true;addActs(holder,j.reply,text)}
 else{b.textContent='⚠️ '+(j.error||'something went wrong');b.classList.add('err');if(r.status===401)setTimeout(askKey,600)}}}
 catch(e){m.classList.remove('thinking');
-if(e.name==='AbortError'){if(!b.classList.contains('md'))b.textContent='';stoppedNote=true}
+if(e.name==='AbortError'){sm.stop();if(!b.classList.contains('md')&&!card)b.textContent='';stoppedNote=true}
 else{b.textContent=e.message==='nomodel'?'⚠️ No model is available right now.':'⚠️ Hurty is offline right now. Try again later.';b.classList.add('err')}}
 if(stoppedNote){const s=document.createElement('div');s.className='stopped';s.textContent='⏹ Stopped';holder.appendChild(s);down()}
 ctrl=null;setBusy(false);inp.focus()}
+
+/* ---- smooth typing: letters flow in instead of jumping ---- */
+function smoother(el){let target='',shown=0,raf=0,wait=null;
+function paint(){el.innerHTML=md(target.slice(0,shown));down()}
+function tick(){raf=0;const gap=target.length-shown;if(gap>0){shown=Math.min(target.length,shown+Math.max(1,Math.ceil(gap/14)));paint()}
+if(shown<target.length)raf=requestAnimationFrame(tick);else if(wait){wait();wait=null}}
+return{set(t){target=t;if(document.hidden){shown=t.length;paint();return}if(!raf)raf=requestAnimationFrame(tick)},
+finish(){return shown>=target.length?Promise.resolve():new Promise(r=>{wait=r;if(!raf)raf=requestAnimationFrame(tick)})},
+stop(){if(raf)cancelAnimationFrame(raf);raf=0;if(wait){wait();wait=null}}}}
+document.addEventListener('visibilitychange',()=>{});
+/* ---- Hurty Docs / Slides / Artifacts ---- */
+const MAKE={doc:{icon:'📄',name:'Hurty Doc',ph:'What should the doc be about?'},slides:{icon:'📊',name:'Hurty Slides',ph:'What should the slides be about?'},artifact:{icon:'✨',name:'Hurty Artifact',ph:'Describe the app or page to build'}};
+let makeMode='';
+function setMode(mo){makeMode=MAKE[mo]?mo:'';const c=$('modechip');if(makeMode){c.firstChild.textContent=MAKE[makeMode].icon+' '+MAKE[makeMode].name;c.classList.add('show');inp.placeholder=MAKE[makeMode].ph}else{c.classList.remove('show');inp.placeholder='Message Hurty'}}
+const plusBtn=$('plusBtn'),makeMenu=$('makeMenu');
+plusBtn.onclick=e=>{e.stopPropagation();makeMenu.classList.toggle('open');plusBtn.classList.toggle('open')};
+makeMenu.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();setMode(x.dataset.mode);makeMenu.classList.remove('open');plusBtn.classList.remove('open');inp.focus()});
+document.addEventListener('click',e=>{if(!makeMenu.contains(e.target)){makeMenu.classList.remove('open');plusBtn.classList.remove('open')}});
+$('modeX').onclick=()=>{setMode('');inp.focus()};
+function cleanMade(mode,t){t=String(t).trim();const f=t.match(/```[\w-]*\n([\s\S]*?)(```|$)/);if(f&&(mode==='artifact'||t.indexOf('```')===0))t=f[1].trim();
+if(mode==='artifact'&&!/<!doctype|<html|<body|<div|<script|<style/i.test(t))t='<!doctype html><meta charset="utf-8"><body style="font-family:system-ui,sans-serif;padding:24px"><pre style="white-space:pre-wrap">'+esc(t)+'</pre></body>';return t}
+function madeTitle(mode,t){let m;if(mode==='artifact'){m=t.match(/<title>([^<]+)<\/title>/i)||t.match(/<h1[^>]*>([^<]+)<\/h1>/i);return m?m[1].trim():MAKE[mode].name}
+m=t.match(/^\s*#{1,2}\s+(.+)$/m);return m?m[1].replace(/[*_`#]/g,'').trim():MAKE[mode].name}
+function writingCard(mode){const el=document.createElement('div');el.className='hcard writing';el.innerHTML='<span class="hic"></span><span><div class="ht"></div><div class="hs"></div></span>';
+el.querySelector('.hic').textContent=MAKE[mode].icon;el.querySelector('.ht').textContent='Writing your '+MAKE[mode].name+'…';
+return{el,update(t){el.querySelector('.hs').textContent=t.split(/\s+/).filter(Boolean).length+' words so far';down()}}}
+function makeCard(mode,raw){const t=cleanMade(mode,raw);const el=document.createElement('button');el.className='hcard';el.innerHTML='<span class="hic"></span><span><div class="ht"></div><div class="hs"></div></span>';
+el.querySelector('.hic').textContent=MAKE[mode].icon;el.querySelector('.ht').textContent=madeTitle(mode,t);el.querySelector('.hs').textContent=MAKE[mode].name+' · Click to open';el.onclick=()=>openViewer(mode,raw);return el}
+function parseSlides(t){const out=[];let cur=null;t.split('\n').forEach(l=>{let m;
+if((m=l.match(/^\s*#\s+(.*)/))&&!out.length&&!cur){out.push({title:true,h:m[1],body:[]});return}
+if((m=l.match(/^\s*#{2,3}\s+(.*)/))||/^\s*(---|\*\*\*)\s*$/.test(l)){if(cur)out.push(cur);cur={h:m?m[1]:'',body:[]};return}
+if(!cur)cur={h:'',body:[]};cur.body.push(l)});if(cur)out.push(cur);return out.filter(s=>s.h||s.body.join('').trim())}
+function slideHTML(s){return '<h2>'+inline(s.h||'')+'</h2>'+blocks(s.body.join('\n'))}
+let viewing=null;const viewer=$('viewer'),vBody=$('vBody');
+function openViewer(mode,raw){const t=cleanMade(mode,raw),title=madeTitle(mode,t);viewing={mode,t,title};$('vIcon').textContent=MAKE[mode].icon;$('vTitle').textContent=title;vBody.innerHTML='';
+if(mode==='doc'){const d=document.createElement('div');d.className='b md docview';d.innerHTML=md(t);vBody.appendChild(d)}
+else if(mode==='slides'){const sl=parseSlides(t);let i=0;const deck=document.createElement('div');deck.className='deck';const box=document.createElement('div');const bar=document.createElement('div');bar.className='deckbar';
+const prev=document.createElement('button');prev.textContent='◀';const next=document.createElement('button');next.textContent='▶';const cnt=document.createElement('span');bar.append(prev,cnt,next);
+function show(){const s=sl[i]||{h:'(empty)',body:[]};box.className='slide'+(s.title?' title':'');box.innerHTML=slideHTML(s);cnt.textContent=(i+1)+' / '+Math.max(1,sl.length)}
+prev.onclick=()=>{if(i>0){i--;show()}};next.onclick=()=>{if(i<sl.length-1){i++;show()}};viewing.nav=d=>{d<0?prev.onclick():next.onclick()};
+deck.append(box,bar);vBody.appendChild(deck);show()}
+else{const f=document.createElement('iframe');f.className='artframe';f.setAttribute('sandbox','allow-scripts');f.setAttribute('title',title);f.srcdoc=t;vBody.appendChild(f)}
+viewer.classList.add('show')}
+$('vClose').onclick=()=>viewer.classList.remove('show');
+document.addEventListener('keydown',e=>{if(!viewer.classList.contains('show')||!viewing)return;if(e.key==='Escape')viewer.classList.remove('show');
+if(viewing.nav&&document.activeElement!==inp){if(e.key==='ArrowRight')viewing.nav(1);if(e.key==='ArrowLeft')viewing.nav(-1)}});
+$('vCopy').onclick=async()=>{if(!viewing)return;try{await navigator.clipboard.writeText(viewing.t);$('vCopy').textContent='Copied';setTimeout(()=>$('vCopy').textContent='Copy',1500)}catch(e){}};
+function standalone(v){const css='body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#111;line-height:1.7;max-width:760px;margin:40px auto;padding:0 22px}h3{font-size:30px}code{background:#f2f2f2;padding:1px 5px;border-radius:5px}pre{background:#f6f6f6;padding:12px;border-radius:8px;overflow:auto}';
+if(v.mode==='artifact')return v.t;
+if(v.mode==='doc')return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(v.title)+'</title><style>'+css+'</style></head><body>'+md(v.t)+'</body></html>';
+return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(v.title)+'</title><style>'+css+'section{border:1px solid #ddd;border-radius:14px;padding:36px 44px;margin:24px 0;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;page-break-after:always}section.title{text-align:center}h2{font-size:28px;margin:0 0 12px}li{font-size:19px}</style></head><body>'+parseSlides(v.t).map(s=>'<section'+(s.title?' class="title"':'')+'>'+slideHTML(s)+'</section>').join('')+'</body></html>'}
+$('vDown').onclick=()=>{if(!viewing)return;const blob=new Blob([standalone(viewing)],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download=(viewing.title.replace(/[^\w \-]/g,'').trim().slice(0,50)||'hurty')+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+const _nc=$('newChat').onclick;$('newChat').onclick=()=>{_nc();setMode('');viewer.classList.remove('show')};
 /* ---- installable app ---- */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!LOCAL)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('installBtn').style.display='flex'});
