@@ -41,10 +41,11 @@ aside{width:260px;flex:none;background:var(--side);display:flex;flex-direction:c
 .thinking .atom .ring{animation-duration:1.4s}
 /* model picker */
 .mwrap{position:relative}
-.mpick{display:flex;align-items:center;gap:6px;background:none;border:none;border-radius:10px;padding:8px 12px;font-size:17px;font-weight:600;color:var(--text);transition:background .15s}
+.mpick{display:flex;align-items:center;gap:5px;background:none;border:1px solid transparent;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--dim);transition:background .15s,color .15s}
+.mpick:hover,.mpick.open{color:var(--text)}
 .mpick:hover,.mpick.open{background:var(--panel)}
 .mpick .car{font-size:11px;color:var(--dim);transition:transform .2s}.mpick.open .car{transform:rotate(180deg)}
-.mmenu{position:absolute;left:0;top:calc(100% + 6px);min-width:300px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.25);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:10}
+.mmenu{position:absolute;right:0;bottom:calc(100% + 10px);min-width:300px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.25);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:10}
 .mmenu.open{opacity:1;transform:none;pointer-events:auto}
 .mitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:9px 10px}
 .mitem:hover{background:var(--panel)}
@@ -97,7 +98,7 @@ select.pick{display:none}
 @keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
 /* composer */
 .dock{position:absolute;left:0;right:0;bottom:0;padding:24px 24px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 35%);pointer-events:none}
-.box{pointer-events:auto;max-width:768px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:8px 8px 8px 20px;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:border-color .2s}
+.box{pointer-events:auto;max-width:768px;margin:0 auto;display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:10px 10px 8px 20px;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:border-color .2s}
 .box:focus-within{border-color:var(--dim)}
 textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:16px;resize:none;max-height:200px;padding:8px 0;line-height:1.5}
 textarea::placeholder{color:var(--dim)}
@@ -123,6 +124,8 @@ textarea::placeholder{color:var(--dim)}
 .sethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .x{background:none;border:none;font-size:20px;color:var(--dim);border-radius:8px;width:32px;height:32px}.x:hover{background:var(--panel)}
 .shade{display:none}
+.row{display:flex;align-items:center;gap:6px}.grow{flex:1}
+.toptitle{font-size:17px;font-weight:600;padding:0 8px}
 @media (max-width:800px){
  aside{position:fixed;top:0;bottom:0;left:0;z-index:15;transform:translateX(-105%);box-shadow:10px 0 40px rgba(0,0,0,.4)}
  .app.open aside{transform:none}
@@ -153,9 +156,10 @@ textarea::placeholder{color:var(--dim)}
 <div class="shade" id="shade"></div>
 <div class="main">
  <div class="topbar"><button class="menu" id="menu" aria-label="Menu">☰</button>
-  <div class="mwrap"><button class="mpick" id="mbtn" aria-label="Choose a model"><span id="mname">Hurty AI</span><span class="car">▼</span></button><div class="mmenu" id="mmenu"></div></div></div>
+  <b class="toptitle">Hurty AI</b></div>
  <div id="scroll"><div class="wrap" id="wrap"></div></div>
- <div class="dock"><div class="box"><textarea id="in" rows="1" placeholder="Message Hurty"></textarea><button class="send" id="send" aria-label="Send">↑</button></div>
+ <div class="dock"><div class="box"><textarea id="in" rows="1" placeholder="Message Hurty"></textarea>
+ <div class="row"><span class="grow"></span><div class="mwrap"><button class="mpick" id="mbtn" aria-label="Choose a model"><span id="mname">Hurty AI</span><span class="car">▾</span></button><div class="mmenu" id="mmenu"></div></div><button class="send" id="send" aria-label="Send">↑</button></div></div>
  <div class="note" id="note">Experimental AI made by a student · Hurty can make mistakes</div></div>
 </div></div>
 <div class="modal" id="modal"><div class="card"><div class="atomwrap" id="mAtom"></div><h2>Enter your key</h2><p class="sub">Hurty Labs gave you a key that starts with <b>hurty-</b></p>
@@ -200,7 +204,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 pick.onchange=()=>{setNote();renderMenu()};
 /* ---- finding Hurty (the note) ---- */
 const NOTE='https://huggingface.co/datasets/hurtyai/hurty4-link/resolve/main/status.json';
-const LOCAL=/trycloudflare\.com$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
+const LOCAL=/trycloudflare\.com$|hf\.space$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
 let BASE=LOCAL?'':null;let isOnline=false;
 async function findBase(){if(LOCAL){BASE='';return true}
 try{const r=await fetch(NOTE+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
